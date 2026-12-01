@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de nivel de portugués gratis · Portugués Sin Trampa</title>
+<meta name="description" content="Lectura, audio y gramática: descubre tu nivel de portugués de Brasil, del A1 al C1, con un test pensado para hispanohablantes.">
+<meta property="og:title" content="¿Cuál es tu nivel de portugués? Test gratis">
+<meta property="og:description" content="Lectura, audio y gramática, del A1 al C1. Resultado al instante, con tus errores explicados.">
+<meta property="og:image" content="logo.webp">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zkjnrekshc");
+</script>
+<style>
+:root{--navy:#0A1E63;--navy2:#0d2a85;--ink:#0b1437;--y:#FFD21F;--g:#19C26B;--g2:#0E9F55;--bg:#f4f6fb;--line:#dfe4f2;--muted:#5a6385;--red:#d8434b;--redbg:#fdeef0;--gbg:#e8f8ef}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:6px}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px 48px}
+header{display:flex;align-items:center;gap:10px;padding:6px 0 18px}
+header img{width:46px;height:46px}
+header b{font-weight:700;font-size:15px;line-height:1.15;display:block}
+header span{font-size:12px;color:var(--muted)}
+.screen{display:none}.screen.on{display:block}
+
+/* intro */
+.hero{background:var(--navy);color:#fff;border-radius:24px;padding:30px 24px 28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;border:26px solid var(--g);opacity:.85}
+.hero:before{content:"";position:absolute;right:28px;top:96px;width:44px;height:44px;border-radius:50%;background:var(--y)}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,11vw,62px);line-height:.98;letter-spacing:.2px;text-transform:uppercase;position:relative;z-index:1;max-width:11ch}
+.hero p{margin-top:14px;font-size:16px;color:#d7defa;max-width:30ch;position:relative;z-index:1}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.facts span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:16px 26px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-y{background:var(--y);color:var(--ink)}.btn-y:hover{background:#ffdd52}
+.btn-g{background:var(--g);color:#fff}.btn-g:hover{background:var(--g2)}
+.btn-o{background:#fff;color:var(--ink);border:2px solid var(--line)}.btn-o:hover{border-color:var(--ink)}
+.start{margin-top:24px;position:relative;z-index:1;width:100%}
+.how{margin-top:22px;display:grid;gap:12px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--muted)}
+.how b{color:var(--ink);display:block;font-size:15px}
+
+/* quiz */
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);font-weight:600}
+.top .lvl{background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px}
+.bar{height:8px;background:var(--line);border-radius:99px;margin:10px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .3s}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 20px}
+.ctx{font-size:13.5px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.q{font-size:21px;font-weight:700;line-height:1.35}
+.q em{font-style:normal;background:linear-gradient(transparent 58%,#ffe98a 58%);padding:0 2px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16.5px;font-weight:500;display:flex;gap:12px;align-items:center;min-height:54px}
+.opt:hover{border-color:var(--navy2)}
+.opt kbd{font:700 13px Poppins,sans-serif;flex:none;width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;color:var(--muted)}
+.opt.sel{border-color:var(--navy);background:#eef1fc}
+.opt.sel kbd{background:var(--navy);color:#fff}
+.idk{margin-top:12px;background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+.next{margin-top:18px;width:100%}
+.next[disabled]{opacity:.35;cursor:not-allowed}
+
+.src{margin-bottom:14px}
+.src:empty{display:none}
+.doc{background:#fff;border:1px solid var(--line);border-left:6px solid var(--y);border-radius:18px;padding:18px 18px 16px}
+.doc .tp,.aud .tp{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.doc p{font-size:17px;line-height:1.65}
+.doc p+p{margin-top:10px}
+.aud{background:var(--navy);color:#fff;border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px}
+.aud .tp{color:#b9c4ee;margin:0}
+.aud .play{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--y);color:var(--ink);display:grid;place-items:center}
+.aud .play svg{width:22px;height:22px}
+.aud .play[disabled]{opacity:.35;cursor:not-allowed}
+.aud .info b{display:block;font-size:16px}
+.aud .info span{font-size:13px;color:#b9c4ee}
+.aud.playing .play{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.secs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.sc b{display:block;font-size:22px}
+.sc span{font-size:12.5px;color:var(--muted)}
+.err .tr{margin-top:8px;font-size:13.5px;background:var(--bg);border-radius:10px;padding:8px 10px;color:var(--ink)}
+.stop{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center}
+.stop h2{font-size:22px}
+.stop p{color:var(--muted);margin-top:8px}
+.stop .btn{margin-top:18px;width:100%}
+/* result */
+.stamp-area{text-align:center;padding:10px 0 4px}
+.stamp{display:inline-grid;place-items:center;width:210px;height:210px;border-radius:50%;border:6px double var(--navy);color:var(--navy);transform:rotate(-8deg);position:relative;background:#fff}
+.stamp small{display:block;font-weight:700;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.stamp strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:84px;line-height:1}
+.stamp .nm{font-weight:700;font-size:15px;margin-top:-4px}
+.stamp.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:rotate(-30deg) scale(1.8);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.stamp.pop{animation:none}.bar i{transition:none}}
+.res-h{font-size:24px;font-weight:800;line-height:1.25;margin-top:22px;text-align:center}
+.res-p{color:var(--muted);text-align:center;margin:8px auto 0;max-width:46ch}
+.levels{display:grid;gap:6px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lv{display:grid;grid-template-columns:34px 1fr 40px;align-items:center;gap:10px;padding:4px 0}
+.lv b{font-size:15px}
+.lv .dots{display:flex;gap:3px}
+.lv .dots i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.lv .dots i.ok{background:var(--g)}
+.lv span{font-size:13px;color:var(--muted);text-align:right;font-weight:600}
+.lv.me b{background:var(--navy);color:#fff;border-radius:8px;text-align:center;padding:1px 0}
+.cta{background:var(--navy);color:#fff;border-radius:22px;padding:24px 20px;margin-top:22px}
+.cta h3{font-size:20px;line-height:1.3}
+.cta p{color:#d7defa;font-size:15px;margin-top:8px}
+.cta .btn{width:100%;margin-top:16px}
+.errs{margin-top:26px}
+.errs h3{font-size:19px}
+.err{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px}
+.err .q2{font-weight:600}
+.err .a{margin-top:8px;font-size:14.5px}
+.err .bad{color:var(--red)}.err .good{color:var(--g2);font-weight:600}
+.err .x{margin-top:6px;font-size:14px;color:var(--muted)}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.row .btn{flex:1;min-width:180px}
+footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.webp" alt="Portugués Sin Trampa" width="46" height="46">
+    <div><b>Portugués Sin Trampa</b><span>Test de nivel gratuito</span></div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="screen on" id="s-intro">
+    <div class="hero">
+      <h1>¿Cuál es tu nivel de portugués?</h1>
+      <p>Lees textos reales, escuchas audios y respondes preguntas pensadas para quien habla español.</p>
+      <div class="facts"><span>15 a 25 minutos</span><span>A1 → C1</span><span>Lectura · Audio · Gramática</span></div>
+      <button class="btn btn-y start" id="go">Empezar el test</button>
+    </div>
+    <div class="how">
+      <div><b>Sube el volumen</b>Hay audios para escuchar. Puedes oír cada uno hasta dos veces, como en un examen real.</div>
+      <div><b>Se adapta a ti</b>Empiezas en A1 y vas subiendo. El test termina cuando llegas a tu límite, así no respondes lo que todavía no estudiaste.</div>
+      <div><b>Sin presión</b>Si no sabes una respuesta, toca «No lo sé». Adivinar solo engaña al resultado.</div>
+      <div><b>Al final ves tus errores</b>Cada respuesta incorrecta viene con la explicación en español.</div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="s-quiz">
+    <div class="top"><span id="count">Nivel A1 · pregunta 1 de 9</span><span class="lvl" id="lvl">A1</span></div>
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+    <div class="src" id="src"></div>
+    <div class="card">
+      <p class="ctx" id="ctx"></p>
+      <p class="q" id="q"></p>
+      <div class="opts" id="opts" role="radiogroup"></div>
+      <button class="idk" id="idk">No lo sé</button>
+    </div>
+    <button class="btn btn-g next" id="next" disabled>Siguiente</button>
+  </section>
+
+  <!-- ENTRE NÍVEIS -->
+  <section class="screen" id="s-up">
+    <div class="stop"><h2 id="up-h"></h2><p id="up-p"></p><button class="btn btn-g" id="up-go">Seguir</button></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="s-res">
+    <div class="stamp-area"><div class="stamp" id="stamp"><div><small>Tu nivel</small><strong id="r-lvl">B1</strong><div class="nm" id="r-name"></div></div></div></div>
+    <h2 class="res-h" id="r-h"></h2>
+    <p class="res-p" id="r-p"></p>
+    <div class="levels" id="r-levels"></div>
+    <div class="secs" id="r-secs"></div>
+    <div class="cta">
+      <h3 id="cta-h">¿Quieres hablar portugués de verdad?</h3>
+      <p id="cta-p"></p>
+      <a class="btn btn-y" id="wa" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    </div>
+    <div class="errs" id="errs"></div>
+    <div class="row">
+      <button class="btn btn-o" id="share">Compartir el test</button>
+      <button class="btn btn-o" id="again">Hacer de nuevo</button>
+    </div>
+  </section>
+
+  <footer>Portugués Sin Trampa · Portugués real, para la vida real</footer>
+</div>
+
+<script src="questoes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
