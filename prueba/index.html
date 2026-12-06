@@ -36,6 +36,7 @@ main{max-width:560px;margin:-46px auto 0;padding:0 14px 120px;position:relative}
 .prog h2{font-size:18px;font-weight:800;line-height:1.25}
 .prog p{color:var(--muted);font-size:14px;margin-top:2px}
 .go{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:15px 18px;margin-top:16px}
+.how{display:block;margin:12px auto 0;background:none;border:0;color:var(--navy);font:700 15px Poppins,system-ui,sans-serif;cursor:pointer}
 .reset[hidden]{display:none}
 .reset{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:600 14px Poppins,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .ruta{list-style:none;padding:0;margin:22px 0 0;position:relative}
@@ -89,6 +90,7 @@ h3{font-size:19px;font-weight:800;margin:30px 4px 12px}
 <div><h2 id="estado">Empieza por la guía de la clase</h2><p id="sub">a tu ritmo · sin registro</p></div>
 </div>
 <a class="go" id="seguir" href="paso.html?n=0">Empezar la clase ▶</a>
+<button class="how" id="how" type="button">▶ Cómo funciona cada clase (35 s)</button>
 <button class="reset" id="reset" type="button" hidden>Empezar de nuevo</button>
 </section>
 
@@ -153,6 +155,7 @@ if (n === total) {
 }
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = CHECKOUT);
 document.getElementById("wa").href = WHATSAPP;
+document.getElementById("how").addEventListener("click", () => window.abrirIntro && abrirIntro("boton"));
 document.getElementById("wafin").href = WHATSAPP_FIN;
 track(n === total ? "Prueba_hub_completo" : n > 0 ? "Prueba_hub_vuelve" : "Prueba_hub_nuevo");
 document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => track("Prueba_checkout")));
@@ -160,5 +163,6 @@ document.querySelector("[data-ev]").addEventListener("click", () => track("Prueb
 document.getElementById("wafin").addEventListener("click", () => track("Prueba_whatsapp_fin"));
 document.getElementById("wa").addEventListener("click", () => track("Prueba_whatsapp_duda"));
 </script>
+<script src="intro.js"></script>
 </body>
 </html>
