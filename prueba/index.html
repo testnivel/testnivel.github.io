@@ -10,6 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zkjnrekshc");
+clarity("set", "seccion", "prueba");
+</script>
 <style>
 :root{--navy:#0A1E63;--navy2:#13297a;--green:#19C26B;--yellow:#FFD21F;--ink:#0b1437;--muted:#55607f;--line:#dfe4f0;--bg:#f4f6fb}
 *{box-sizing:border-box;margin:0}
@@ -54,6 +58,11 @@ h3{font-size:19px;font-weight:800;margin:30px 4px 12px}
 .lock i{font-style:normal;font-size:22px;flex:none}
 .fin{display:none;background:var(--navy);color:#fff;border-radius:22px;padding:24px 20px;margin-top:24px;text-align:center}
 .fin.on{display:block}
+.wafin{display:flex;justify-content:center;align-items:center;margin-top:12px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;font-size:16px;border-radius:999px;padding:14px 16px}
+.wafin:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.paso.cerrado .dot{background:#eef1f8;border-color:var(--line);font-size:22px}
+.paso.cerrado .card{background:#eef1f8;box-shadow:none}
+.paso.cerrado .card small{color:var(--muted)}
 .fin h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:38px;line-height:1;color:var(--yellow)}
 .fin p{color:#d7defa;margin:10px 0 0}
 .buy{display:flex;justify-content:center;align-items:center;background:var(--yellow);color:var(--navy);text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:16px 18px;margin-top:18px}
@@ -90,6 +99,7 @@ h3{font-size:19px;font-weight:800;margin:30px 4px 12px}
 <p>Así es cada clase del curso: guía, video y ejercicios, del básico al avanzado.</p>
 <a class="buy" href="#" data-checkout>Quiero el curso completo</a>
 <div class="trust"><span>Pago único</span><span>Acceso 1 año</span><span>Garantía de 7 días</span></div>
+<a class="wafin" id="wafin" href="#">Terminé la clase → escríbeme por WhatsApp</a>
 </section>
 
 <h3>Lo que te espera en el curso completo</h3>
@@ -119,6 +129,10 @@ PASOS.forEach((p, i) => {
   <a class="card" href="paso.html?n=${i}"><small>PASO ${i + 1}${hechos.has(p.id) ? " · HECHO" : ""}</small><strong>${p.titulo}</strong><em>${p.tema}</em><span>${p.hace}</span></a>`;
   ruta.appendChild(li);
 });
+const lock = document.createElement("li");
+lock.className = "paso cerrado";
+lock.innerHTML = `<div class="dot" aria-hidden="true">🔒</div><a class="card" href="${CHECKOUT}" data-ev="Prueba_proxima_clase"><small>PRÓXIMA CLASE · EN EL CURSO COMPLETO</small><strong>Presente contínuo</strong><em>Básico · unidad 15</em><span>Sigue con la próxima clase: desbloquéala con el curso completo.</span></a>`;
+ruta.appendChild(lock);
 document.getElementById("ring").style.setProperty("--p", Math.round(n / total * 100));
 document.getElementById("cuenta").textContent = n + "/" + total;
 document.getElementById("sub").textContent = total + " pasos · a tu ritmo · sin registro";
@@ -139,6 +153,12 @@ if (n === total) {
 }
 document.querySelectorAll("[data-checkout]").forEach(a => a.href = CHECKOUT);
 document.getElementById("wa").href = WHATSAPP;
+document.getElementById("wafin").href = WHATSAPP_FIN;
+track(n === total ? "Prueba_hub_completo" : n > 0 ? "Prueba_hub_vuelve" : "Prueba_hub_nuevo");
+document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => track("Prueba_checkout")));
+document.querySelector("[data-ev]").addEventListener("click", () => track("Prueba_proxima_clase"));
+document.getElementById("wafin").addEventListener("click", () => track("Prueba_whatsapp_fin"));
+document.getElementById("wa").addEventListener("click", () => track("Prueba_whatsapp_duda"));
 </script>
 </body>
 </html>

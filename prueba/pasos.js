@@ -9,6 +9,8 @@ window.PASOS = [
 ];
 window.CHECKOUT = "https://pay.hotmart.com/F106839563M?off=vlf5rfue&checkoutMode=10&src=prueba";
 window.WHATSAPP = "https://wa.me/5513988080943?text=" + encodeURIComponent("¡Hola! Hice la clase de prueba de Portugués Sin Trampa y tengo una duda:");
+window.WHATSAPP_FIN = "https://wa.me/5513988080943?text=" + encodeURIComponent("¡Hola! Terminé la clase de prueba de Portugués Sin Trampa 🇧🇷");
+window.track = function (e) { try { window.clarity && clarity("event", e); } catch (_) {} };
 window.progreso = {
   leer() { try { return JSON.parse(localStorage.getItem("pst_prueba") || "[]"); } catch (e) { return []; } },
   marcar(id) { try { const s = new Set(this.leer()); s.add(id); localStorage.setItem("pst_prueba", JSON.stringify([...s])); } catch (e) {} }

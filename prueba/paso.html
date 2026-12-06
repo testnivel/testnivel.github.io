@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<script>
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "zkjnrekshc");
+clarity("set", "seccion", "prueba");
+</script>
 <style>
 :root{--navy:#0A1E63;--green:#19C26B;--yellow:#FFD21F;--muted:#b9c4ee}
 *{box-sizing:border-box;margin:0}
@@ -83,7 +87,8 @@ const next = document.getElementById("next");
 const ultimo = n === PASOS.length - 1;
 next.textContent = ultimo ? "Terminar ✓" : "Siguiente →";
 next.href = ultimo ? "./#fin" : "paso.html?n=" + (n + 1);
-next.addEventListener("click", () => progreso.marcar(p.id));
+next.addEventListener("click", () => { progreso.marcar(p.id); track("Prueba_fin_" + p.id); });
+track("Prueba_abre_" + p.id);
 const help = document.getElementById("help"), wrap = document.getElementById("wrap"), qbtn = document.getElementById("qbtn"), modal = document.getElementById("modal");
 const lista = (p.como || []).map(t => `<li>${t}</li>`).join("");
 document.getElementById("pasosAyuda").innerHTML = lista;
@@ -93,6 +98,7 @@ document.getElementById("helpt").textContent = p.titulo + ": cómo hacerlo";
 let vistos = [];
 try { vistos = JSON.parse(localStorage.getItem("pst_ayuda") || "[]"); } catch (e) {}
 function empezar() {
+  track("Prueba_empieza_" + p.id);
   wrap.style.display = "none"; qbtn.classList.add("on"); cargar();
   try { localStorage.setItem("pst_ayuda", JSON.stringify([...new Set([...vistos, p.id])])); } catch (e) {}
 }
