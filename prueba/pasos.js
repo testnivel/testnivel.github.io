@@ -1,7 +1,7 @@
 // Ruta de la clase de prueba. El orden importa: es una secuencia real.
 window.PASOS = [
-  { id: "video", titulo: "Clase en video", tema: "El verbo ter en presente", hace: "Mira la clase con el profe Diego.", src: "video", icono: "▶" },
-  { id: "libro", titulo: "Guía de la clase", tema: "El libro de la unidad 14", hace: "Repasa lo que viste, página por página, con audio.", src: "libro.html", icono: "📖" },
+  { id: "libro", titulo: "Guía de la clase", tema: "El libro de la unidad 14", hace: "Lee la clase página por página, con audio.", src: "libro.html", icono: "📖" },
+  { id: "video", titulo: "Clase en video", tema: "El verbo ter en presente", hace: "Mira la explicación con el profe Diego.", src: "video", icono: "▶" },
   { id: "ejercicios", titulo: "Ejercicios de fijación", tema: "Unidad 14 · Verbo ter", hace: "Escucha, completa y ordena frases. Gana estrellas.", src: "ejercicios.html", icono: "✏️" },
   { id: "vocabulario", titulo: "Vocabulario esencial", tema: "Familia, casa, comida y más", hace: "Aprende palabras con imagen y audio.", src: "vocabulario.html", icono: "🗂️" },
   { id: "expresiones", titulo: "Expresiones brasileñas", tema: "¡Que legal!", hace: "Reacciones que los brasileños usan todos los días.", src: "expresiones.html", icono: "💬" },

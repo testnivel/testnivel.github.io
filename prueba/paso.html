@@ -51,7 +51,7 @@ document.getElementById("dots").innerHTML = PASOS.map((_, i) => `<i class="${i <
 const zona = document.getElementById("zona");
 if (p.src === "video") {
   zona.innerHTML = `<div class="video"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/U9wTLc6iQwY?rel=0&modestbranding=1" title="Clase: el verbo ter en presente" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-  <p><b>Después del video</b>, toca «Siguiente» para repasar la clase en la guía con audio y luego practicar con los ejercicios.</p></div>`;
+  <p><b>Después del video</b>, toca «Siguiente» para practicar con los ejercicios.</p></div>`;
 } else {
   zona.innerHTML = `<iframe src="${p.src}" title="${p.titulo}"></iframe>`;
 }
