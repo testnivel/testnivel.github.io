@@ -32,6 +32,8 @@ main{max-width:560px;margin:-46px auto 0;padding:0 14px 120px;position:relative}
 .prog h2{font-size:18px;font-weight:800;line-height:1.25}
 .prog p{color:var(--muted);font-size:14px;margin-top:2px}
 .go{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:15px 18px;margin-top:16px}
+.reset[hidden]{display:none}
+.reset{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:600 14px Poppins,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .ruta{list-style:none;padding:0;margin:22px 0 0;position:relative}
 .ruta::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:4px;border-radius:4px;background:var(--line)}
 .paso{position:relative;display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
@@ -74,10 +76,11 @@ h3{font-size:19px;font-weight:800;margin:30px 4px 12px}
 <main>
 <section class="panel">
 <div class="prog">
-<div class="ring" id="ring"><div id="cuenta">0/6</div></div>
-<div><h2 id="estado">Empieza por la guía de la clase</h2><p id="sub">6 pasos · a tu ritmo · sin registro</p></div>
+<div class="ring" id="ring"><div id="cuenta">0</div></div>
+<div><h2 id="estado">Empieza por la guía de la clase</h2><p id="sub">a tu ritmo · sin registro</p></div>
 </div>
 <a class="go" id="seguir" href="paso.html?n=0">Empezar la clase ▶</a>
+<button class="reset" id="reset" type="button" hidden>Empezar de nuevo</button>
 </section>
 
 <ol class="ruta" id="ruta"></ol>
@@ -118,6 +121,10 @@ PASOS.forEach((p, i) => {
 });
 document.getElementById("ring").style.setProperty("--p", Math.round(n / total * 100));
 document.getElementById("cuenta").textContent = n + "/" + total;
+document.getElementById("sub").textContent = total + " pasos · a tu ritmo · sin registro";
+const reset = document.getElementById("reset");
+if (n > 0) reset.hidden = false;
+reset.addEventListener("click", () => { try { localStorage.removeItem("pst_prueba"); localStorage.removeItem("pst_ayuda"); } catch (e) {} location.href = location.pathname; });
 const seguir = document.getElementById("seguir");
 if (n === total) {
   document.getElementById("estado").textContent = "¡Terminaste tu clase de prueba!";
