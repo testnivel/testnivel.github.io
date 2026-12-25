@@ -1,7 +1,8 @@
 (function () {
   const WHATS = "5513988080943";
   const NIVEIS = ["A1", "A2", "B1", "B2", "C1"];
-  const PASSA = 7; // acertos mínimos (de 11) para considerar o nível dominado
+  const POR_SECAO = { L: 2, E: 2, G: 3 }; // perguntas sorteadas por nível em cada seção (7 no total)
+  const PASSA = 5; // acertos mínimos (de 7) para considerar o nível dominado
   const SEC = { L: "Lectura", E: "Audio", G: "Gramática y vocabulario" };
   const NOME = {
     A0: ["Inicial", "Estás empezando", "Como hablas español, ya entiendes más de lo que crees. Con una base bien hecha desde el principio, avanzas rápido y sin vicios de «portuñol»."],
@@ -13,10 +14,22 @@
   };
 
   const $ = (id) => document.getElementById(id);
-  const porNivel = {};
-  NIVEIS.forEach((n) => (porNivel[n] = []));
-  window.ITENS.forEach((it, k) => porNivel[it[0]].push(k));
+  let porNivel = {};
+  function sortearPerguntas() {
+    porNivel = {};
+    NIVEIS.forEach((n) => {
+      const lista = [];
+      ["L", "E", "G"].forEach((sec) => {
+        const its = [];
+        window.ITENS.forEach((it, k) => { if (it[0] === n && it[1] === sec) its.push(k); });
+        // mantém a ordem original dentro da seção (as perguntas do texto/áudio seguem a ordem do texto)
+        lista.push(...embaralhar(its).slice(0, POR_SECAO[sec]).sort((a, b) => a - b));
+      });
+      porNivel[n] = lista;
+    });
+  }
 
+  let ultimoNivel = "A0";
   let nv = 0, pos = 0, resp = {}, ordem = {}, tocadas = {}, feitos = [];
 
   function show(id) {
@@ -29,6 +42,7 @@
     return a;
   }
   function track(e) { try { window.clarity && clarity("event", e); } catch (_) {} }
+  function px(tipo, nome, dados) { try { window.fbq && fbq(tipo, nome, dados || {}); } catch (_) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
   // ---------- voz ----------
@@ -106,7 +120,12 @@
     const src = $("src"); src.innerHTML = "";
     if (sec === "L") {
       const t = window.TEXTOS[ref];
-      src.innerHTML = `<div class="doc"><div class="tp">Lee · ${esc(t.tipo)}</div>${t.texto.split(/\n\n/).map((par) => `<p lang="pt-BR">${esc(par).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
+      const corpo = t.texto.split(/\n\n/).map((par) => `<p lang="pt-BR">${esc(par).replace(/\n/g, "<br>")}</p>`).join("");
+      const anterior = pos > 0 ? window.ITENS[porNivel[lv][pos - 1]] : null;
+      const repetido = anterior && anterior[1] === "L" && anterior[2] === ref;
+      src.innerHTML = repetido
+        ? `<details class="doc doc-mini"><summary><span class="tp">Mismo texto · ${esc(t.tipo)}</span><b>Ver el texto otra vez</b></summary>${corpo}</details>`
+        : `<div class="doc"><div class="tp">Lee · ${esc(t.tipo)}</div>${corpo}</div>`;
     } else if (sec === "E") {
       const a = window.AUDIOS[ref];
       src.innerHTML = `<div class="aud"><button class="play" aria-label="Escuchar el audio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><div class="info"><div class="tp">Escucha · ${esc(a.tipo)}</div><b>Toca para escuchar</b><span></span></div></div>`;
@@ -189,8 +208,8 @@
     $("errs").innerHTML = erros.length
       ? `<h3>Tus errores, explicados (${erros.length})</h3>` + erros.map((k) => {
           const [lv, sec, ref, , q, opts, exp] = window.ITENS[k];
-          const fonte = sec === "L" ? `<div class="tr" lang="pt-BR">${esc(window.TEXTOS[ref].texto).replace(/\n/g, "<br>")}</div>`
-            : sec === "E" ? `<div class="tr" lang="pt-BR">🎧 ${window.AUDIOS[ref].falas.map((f) => esc(f[1])).join(" — ")}</div>` : "";
+          const fonte = sec === "L" ? `<details class="tr"><summary>Ver el texto</summary><div lang="pt-BR">${esc(window.TEXTOS[ref].texto).replace(/\n/g, "<br>")}</div></details>`
+            : sec === "E" ? `<details class="tr"><summary>Ver lo que dice el audio</summary><div lang="pt-BR">${window.AUDIOS[ref].falas.map((f) => esc(f[1])).join(" — ")}</div></details>` : "";
           const dada = resp[k] === -1 ? `<span class="bad">No lo sabías</span>` : `<span class="bad">Tu respuesta: ${esc(opts[resp[k]])}</span>`;
           return `<div class="err"><div class="q2">${lv} · ${q}</div><div class="a">${dada} · <span class="good">Correcta: ${esc(opts[0])}</span></div><div class="x">${exp}</div>${fonte}</div>`;
         }).join("")
@@ -199,19 +218,53 @@
     show("s-res");
     const st = $("stamp"); st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop");
     track("TestNivel_resultado_" + nivel);
+    px("track", "CompleteRegistration", { content_name: "Test de nivel", status: nivel });
+    px("trackCustom", "TestNivelResultado", { nivel: nivel });
+    ultimoNivel = nivel;
   }
 
-  function reiniciar() { nv = 0; pos = 0; resp = {}; ordem = {}; tocadas = {}; feitos = []; render(); show("s-quiz"); }
+  function reiniciar() { sortearPerguntas(); nv = 0; pos = 0; resp = {}; ordem = {}; tocadas = {}; feitos = []; render(); show("s-quiz"); }
 
-  $("go").onclick = () => { reiniciar(); track("TestNivel_inicio"); };
+  $("go").onclick = () => { reiniciar(); track("TestNivel_inicio"); px("trackCustom", "TestNivelInicio"); };
   $("again").onclick = reiniciar;
   $("next").onclick = avancar;
   $("idk").onclick = () => { escolher(-1, null); avancar(); };
   $("up-go").onclick = () => { nv++; pos = 0; render(); show("s-quiz"); };
+  $("wa").addEventListener("click", () => { track("TestNivel_whatsapp"); px("track", "Contact", { content_name: "Test de nivel", status: ultimoNivel }); });
+  $("img").onclick = () => imagemNivel(ultimoNivel);
   $("share").onclick = async () => {
     const d = { title: "Test de nivel de portugués", text: "Hice este test de portugués para hispanohablantes. ¿Cuál es tu nivel?", url: location.href };
     try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(location.href); $("share").textContent = "¡Enlace copiado!"; } } catch (_) {}
   };
+  // ---------- imagem para stories ----------
+  function imagemNivel(nivel) {
+    const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    g.fillStyle = "#0A1E63"; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "#19C26B"; g.lineWidth = 90; g.beginPath(); g.arc(W + 40, 120, 330, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = "#FFD21F"; g.beginPath(); g.arc(150, H - 260, 70, 0, Math.PI * 2); g.fill();
+    g.textAlign = "center"; g.fillStyle = "#d7defa"; g.font = "600 46px Poppins, sans-serif";
+    g.fillText("Hice el test de portugués", W / 2, 560);
+    g.fillStyle = "#fff"; g.font = "120px Anton, Impact, sans-serif"; g.fillText("MI NIVEL ES", W / 2, 720);
+    g.save(); g.translate(W / 2, 1050); g.rotate(-0.12);
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(0, 0, 270, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#0A1E63"; g.lineWidth = 14; g.beginPath(); g.arc(0, 0, 240, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = "#0A1E63"; g.font = "260px Anton, Impact, sans-serif"; g.textBaseline = "middle"; g.fillText(nivel, 0, -10);
+    g.font = "700 40px Poppins, sans-serif"; g.fillText(NOME[nivel][0], 0, 150); g.restore();
+    g.textBaseline = "alphabetic"; g.fillStyle = "#FFD21F"; g.font = "800 58px Poppins, sans-serif";
+    g.fillText("¿Y tú? Haz el test gratis", W / 2, 1480);
+    g.fillStyle = "#fff"; g.font = "600 44px Poppins, sans-serif"; g.fillText("testnivel.github.io", W / 2, 1560);
+    const logo = new Image(); logo.crossOrigin = "anonymous";
+    const fim = () => c.toBlob(async (blob) => {
+      const file = new File([blob], "mi-nivel-portugues.png", { type: "image/png" });
+      track("TestNivel_imagen"); px("trackCustom", "TestNivelImagen", { nivel: nivel });
+      try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: "Mi nivel de portugués es " + nivel + ". ¿Y el tuyo? " + location.href }); return; } } catch (_) { return; }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    }, "image/png");
+    logo.onload = () => { g.drawImage(logo, W / 2 - 110, 150, 220, 220); fim(); };
+    logo.onerror = fim; logo.src = "logo.webp";
+  }
+
   document.addEventListener("keydown", (e) => {
     if (!$("s-quiz").classList.contains("on")) return;
     const n = "abcd".indexOf(e.key.toLowerCase());
