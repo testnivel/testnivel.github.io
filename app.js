@@ -1,8 +1,8 @@
 (function () {
   const WHATS = "5513988080943";
   const NIVEIS = ["A1", "A2", "B1", "B2", "C1"];
-  const POR_SECAO = { L: 2, E: 2, G: 3 }; // perguntas sorteadas por nível em cada seção (7 no total)
-  const PASSA = 5; // acertos mínimos (de 7) para considerar o nível dominado
+  const POR_SECAO = { L: 3, E: 3, G: 5 }; // todas as perguntas de cada nível (11 no total)
+  const PASSA = 7; // acertos mínimos (de 11) para considerar o nível dominado
   const SEC = { L: "Lectura", E: "Audio", G: "Gramática y vocabulario" };
   const NOME = {
     A0: ["Inicial", "Estás empezando", "Como hablas español, ya entiendes más de lo que crees. Con una base bien hecha desde el principio, avanzas rápido y sin vicios de «portuñol»."],
@@ -45,6 +45,33 @@
   function px(tipo, nome, dados) { try { window.fbq && fbq(tipo, nome, dados || {}); } catch (_) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
+  // ---------- narração e efeitos (ElevenLabs) ----------
+  let mudo = false;
+  try { mudo = localStorage.getItem("tn_mudo") === "1"; } catch (_) {}
+  const cacheAudio = {};
+  function clip(src) { if (!cacheAudio[src]) { const a = new Audio(src); a.preload = "auto"; cacheAudio[src] = a; } return cacheAudio[src]; }
+  let narrAtual = null, filaNarr = [];
+  function narrar(lista) { pararNarr(); if (mudo) return; filaNarr = lista.slice(); proximaNarr(); }
+  function proximaNarr() {
+    const n = filaNarr.shift();
+    if (!n) { narrAtual = null; return; }
+    const a = clip("narr/" + n + ".mp3"); a.currentTime = 0; a.volume = 1; narrAtual = a;
+    a.onended = proximaNarr; a.play().catch(() => { narrAtual = null; });
+  }
+  function pararNarr() { filaNarr = []; if (narrAtual) { narrAtual.onended = null; narrAtual.pause(); } narrAtual = null; }
+  function efeito(n, vol) {
+    if (mudo) return;
+    try { const a = clip("sfx/" + n + ".mp3").cloneNode(); a.volume = vol == null ? 0.6 : vol; a.play().catch(() => {}); } catch (_) {}
+  }
+  function preCarregar(lv) {
+    ["nivel_" + lv, "sec_L", "sec_E", "sec_G", "sube_" + lv].forEach((n) => clip("narr/" + n + ".mp3"));
+  }
+  function iconeSom() {
+    const b = $("som"); if (!b) return;
+    b.setAttribute("aria-label", mudo ? "Activar el sonido" : "Silenciar la voz y los efectos");
+    b.classList.toggle("off", mudo);
+  }
+
   // ---------- voz ----------
   let vozes = [];
   function carregarVozes() { vozes = (window.speechSynthesis && speechSynthesis.getVoices()) || []; }
@@ -60,6 +87,7 @@
   }
   function tocar(ref, btn, card) {
     const a = window.AUDIOS[ref];
+    pararNarr();
     tocadas[ref] = (tocadas[ref] || 0) + 1;
     track("TestNivel_audio_" + ref);
     const fim = () => { card.classList.remove("playing"); atualizarAudio(ref, btn, card); };
@@ -109,9 +137,19 @@
   // ---------- fluxo ----------
   function itemAtual() { return porNivel[NIVEIS[nv]][pos]; }
 
-  function render() {
+  function caminho() {
+    $("path").innerHTML = NIVEIS.map((n, i) => `<span class="${i < nv ? "done" : i === nv ? "now" : ""}">${i < nv ? "✓ " : ""}${n}</span>`).join("<i></i>");
+  }
+  function render(falar) {
     const k = itemAtual();
     const [lv, sec, ref, ctx, q, opts] = window.ITENS[k];
+    const ant = pos > 0 ? window.ITENS[porNivel[lv][pos - 1]] : null;
+    if (falar !== false) {
+      if (pos === 0) narrar(["nivel_" + lv, "sec_" + sec]);
+      else if (!ant || ant[1] !== sec) narrar(["sec_" + sec]);
+    }
+    caminho();
+    ["src", "qcard"].forEach((id) => { const el = $(id); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); });
     const total = porNivel[lv].length;
     $("count").textContent = `Nivel ${lv} · pregunta ${pos + 1} de ${total}`;
     $("lvl").textContent = SEC[sec];
@@ -121,8 +159,7 @@
     if (sec === "L") {
       const t = window.TEXTOS[ref];
       const corpo = t.texto.split(/\n\n/).map((par) => `<p lang="pt-BR">${esc(par).replace(/\n/g, "<br>")}</p>`).join("");
-      const anterior = pos > 0 ? window.ITENS[porNivel[lv][pos - 1]] : null;
-      const repetido = anterior && anterior[1] === "L" && anterior[2] === ref;
+      const repetido = ant && ant[1] === "L" && ant[2] === ref;
       src.innerHTML = repetido
         ? `<details class="doc doc-mini"><summary><span class="tp">Mismo texto · ${esc(t.tipo)}</span><b>Ver el texto otra vez</b></summary>${corpo}</details>`
         : `<div class="doc"><div class="tp">Lee · ${esc(t.tipo)}</div>${corpo}</div>`;
@@ -152,6 +189,7 @@
 
   function escolher(j, b) {
     resp[itemAtual()] = j;
+    if (b) efeito("tap", 0.45);
     document.querySelectorAll(".opt").forEach((o) => { o.classList.remove("sel"); o.setAttribute("aria-checked", "false"); });
     if (b) { b.classList.add("sel"); b.setAttribute("aria-checked", "true"); }
     $("next").disabled = false;
@@ -163,17 +201,27 @@
     if (resp[itemAtual()] === undefined) return;
     if (window.speechSynthesis) speechSynthesis.cancel();
     const lv = NIVEIS[nv];
-    if (pos + 1 < porNivel[lv].length) { pos++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (pos + 1 < porNivel[lv].length) { pos++; efeito("whoosh", 0.3); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     feitos.push(lv);
     const ac = acertosNivel(lv);
     track("TestNivel_fim_" + lv + "_" + ac);
     if (ac >= PASSA && nv + 1 < NIVEIS.length) {
+      $("up-badge").textContent = lv;
       $("up-h").textContent = `¡Nivel ${lv} superado!`;
       $("up-p").textContent = `Acertaste ${ac} de ${porNivel[lv].length}. Ahora vienen las preguntas del nivel ${NIVEIS[nv + 1]}: textos y audios un poco más difíciles.`;
+      $("up-path").innerHTML = NIVEIS.map((n, i) => `<span class="${i <= nv ? "done" : i === nv + 1 ? "now" : ""}">${i <= nv ? "✓ " : ""}${n}</span>`).join("<i></i>");
       show("s-up");
+      const up = $("s-up").querySelector(".stop"); up.classList.remove("pop"); void up.offsetWidth; up.classList.add("pop");
+      efeito("levelup", 0.6); confete(); narrar(["sube_" + lv]); preCarregar(NIVEIS[nv + 1]);
       return;
     }
-    resultado();
+    calcular();
+  }
+
+  function calcular() {
+    show("s-calc");
+    efeito("drumroll", 0.55); narrar(["calc"]);
+    setTimeout(resultado, 2700);
   }
 
   function resultado() {
@@ -195,7 +243,7 @@
       const its = feitosIdx.filter((k) => window.ITENS[k][1] === s);
       const ok = its.filter((k) => resp[k] === 0).length;
       const pct = its.length ? Math.round((ok / its.length) * 100) : 0;
-      return `<div class="sc"><b>${pct}%</b><span>${SEC[s]}</span></div>`;
+      return `<div class="sc"><b data-n="${pct}">0%</b><span>${SEC[s]}</span></div>`;
     }).join("");
 
     const total = feitosIdx.filter((k) => resp[k] === 0).length;
@@ -217,19 +265,45 @@
 
     show("s-res");
     const st = $("stamp"); st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop");
+    setTimeout(() => efeito("stamp", 0.8), 300);
+    setTimeout(() => { efeito("tada", 0.5); confete(); }, 650);
+    narrar(["res_" + nivel]);
+    document.querySelectorAll("#r-secs b[data-n]").forEach((b) => {
+      const alvo = +b.dataset.n, t0 = performance.now();
+      const passo = (t) => { const k = Math.min(1, (t - t0) / 1200); b.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))) + "%"; if (k < 1) requestAnimationFrame(passo); };
+      requestAnimationFrame(passo);
+    });
     track("TestNivel_resultado_" + nivel);
     px("track", "CompleteRegistration", { content_name: "Test de nivel", status: nivel });
     px("trackCustom", "TestNivelResultado", { nivel: nivel });
     ultimoNivel = nivel;
   }
 
-  function reiniciar() { sortearPerguntas(); nv = 0; pos = 0; resp = {}; ordem = {}; tocadas = {}; feitos = []; render(); show("s-quiz"); }
+  function reiniciar(falar) { sortearPerguntas(); nv = 0; pos = 0; resp = {}; ordem = {}; tocadas = {}; feitos = []; preCarregar("A1"); render(falar); show("s-quiz"); }
 
-  $("go").onclick = () => { reiniciar(); track("TestNivel_inicio"); px("trackCustom", "TestNivelInicio"); };
-  $("again").onclick = reiniciar;
+  // ---------- confete ----------
+  function confete() {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const c = $("confete"), g = c.getContext("2d");
+    const W = (c.width = innerWidth), H = (c.height = innerHeight);
+    const cores = ["#FFD21F", "#19C26B", "#ffffff", "#0d2a85", "#ff6b6b"];
+    const ps = Array.from({ length: 120 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 120, y: H * 0.35, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4, r: Math.random() * 6 + 4, c: cores[(Math.random() * cores.length) | 0], a: Math.random() * 6, va: (Math.random() - 0.5) * 0.4 }));
+    const t0 = performance.now();
+    c.style.display = "block";
+    (function loop(t) {
+      g.clearRect(0, 0, W, H);
+      ps.forEach((p) => { p.vy += 0.35; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.a += p.va; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 3, p.r, p.r * 0.66); g.restore(); });
+      if (t - t0 < 2600) requestAnimationFrame(loop); else { g.clearRect(0, 0, W, H); c.style.display = "none"; }
+    })(t0);
+  }
+
+  $("go").onclick = () => { reiniciar(false); narrar(["intro", "nivel_A1", "sec_L"]); track("TestNivel_inicio"); px("trackCustom", "TestNivelInicio"); };
+  $("again").onclick = () => reiniciar();
+  $("som").onclick = () => { mudo = !mudo; try { localStorage.setItem("tn_mudo", mudo ? "1" : "0"); } catch (_) {} if (mudo) pararNarr(); iconeSom(); };
+  iconeSom();
   $("next").onclick = avancar;
   $("idk").onclick = () => { escolher(-1, null); avancar(); };
-  $("up-go").onclick = () => { nv++; pos = 0; render(); show("s-quiz"); };
+  $("up-go").onclick = () => { nv++; pos = 0; efeito("whoosh", 0.3); render(); show("s-quiz"); };
   $("wa").addEventListener("click", () => { track("TestNivel_whatsapp"); px("track", "Contact", { content_name: "Test de nivel", status: ultimoNivel }); });
   $("img").onclick = () => imagemNivel(ultimoNivel);
   $("share").onclick = async () => {

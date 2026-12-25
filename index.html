@@ -136,6 +136,35 @@ header span{font-size:12px;color:var(--muted)}
 .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .row .btn{flex:1;min-width:180px}
 footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* dinámico */
+header .som{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--navy)}
+header .som svg{width:22px;height:22px}header .som .of{display:none}header .som.off .on{display:none}header .som.off .of{display:block}header .som.off{color:var(--muted)}
+.path{display:flex;align-items:center;gap:0;margin:0 0 14px}
+.path span{flex:none;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:#e6e9f4;color:var(--muted)}
+.path span.done{background:var(--g);color:#fff}
+.path span.now{background:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(13,42,133,.18);animation:now 1.6s ease-in-out infinite}
+.path i{flex:1;height:3px;background:var(--line);min-width:6px}
+@keyframes now{50%{box-shadow:0 0 0 7px rgba(13,42,133,.08)}}
+.in{animation:slidein .38s cubic-bezier(.2,.8,.2,1) both}
+#qcard.in{animation-delay:.05s}
+@keyframes slidein{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+.opt{transition:border-color .15s,background .15s,transform .15s}
+.opt.sel{animation:tapb .25s ease}
+@keyframes tapb{40%{transform:scale(.97)}}
+.ubadge{width:120px;height:120px;margin:0 auto 14px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;position:relative;box-shadow:0 0 0 10px #e8f8ef}
+.ubadge b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:48px;line-height:1}
+.ubadge span{position:absolute;right:-6px;bottom:-4px;width:42px;height:42px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:20px;border:4px solid #fff}
+.stop.pop .ubadge{animation:pop2 .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop2{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.path.up{justify-content:center;margin:18px 0 4px}
+.calc{background:var(--navy);color:#fff;border-radius:22px;padding:46px 22px;text-align:center}
+.calc h2{font-size:24px;margin-top:22px}.calc p{color:#c9d3f5;margin-top:6px}
+.spin{width:74px;height:74px;margin:0 auto;border-radius:50%;border:7px solid rgba(255,255,255,.15);border-top-color:var(--y);border-right-color:var(--g);animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#confete{position:fixed;inset:0;pointer-events:none;display:none;z-index:50}
+.aud.playing .info b:after{content:" · reproduciendo";font-weight:600;color:var(--y)}
+@media (prefers-reduced-motion:reduce){.in,.opt.sel,.stop.pop .ubadge,.path span.now{animation:none}.spin{animation-duration:3s}}
 </style>
 </head>
 <body>
@@ -143,6 +172,7 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
   <header>
     <img src="logo.webp" alt="Portugués Sin Trampa" width="46" height="46">
     <div><b>Portugués Sin Trampa</b><span>Test de nivel gratuito</span></div>
+    <button class="som" id="som" aria-label="Silenciar la voz y los efectos"><svg class="on" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><svg class="of" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
   </header>
 
   <!-- INTRO -->
@@ -150,11 +180,11 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
     <div class="hero">
       <h1>¿Cuál es tu nivel de portugués?</h1>
       <p>Lees textos reales, escuchas audios y respondes preguntas pensadas para quien habla español.</p>
-      <div class="facts"><span>Unos 10 minutos</span><span>A1 → C1</span><span>Lectura · Audio · Gramática</span></div>
+      <div class="facts"><span>15 a 25 minutos</span><span>A1 → C1</span><span>Lectura · Audio · Gramática</span></div>
       <button class="btn btn-y start" id="go">Empezar el test</button>
     </div>
     <div class="how">
-      <div><b>Sube el volumen</b>Hay audios para escuchar. Puedes oír cada uno hasta dos veces, como en un examen real.</div>
+      <div><b>Sube el volumen</b>Una voz te guía durante el test y hay diálogos reales para escuchar. Puedes oír cada audio hasta dos veces, como en un examen real.</div>
       <div><b>Se adapta a ti</b>Empiezas en A1 y vas subiendo. El test termina cuando llegas a tu límite, así no respondes lo que todavía no estudiaste.</div>
       <div><b>Sin presión</b>Si no sabes una respuesta, toca «No lo sé». Adivinar solo engaña al resultado.</div>
       <div><b>Al final ves tus errores</b>Cada respuesta incorrecta viene con la explicación en español.</div>
@@ -163,10 +193,11 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
 
   <!-- QUIZ -->
   <section class="screen" id="s-quiz">
-    <div class="top"><span id="count">Nivel A1 · pregunta 1 de 7</span><span class="lvl" id="lvl">A1</span></div>
+    <div class="path" id="path"></div>
+    <div class="top"><span id="count">Nivel A1 · pregunta 1 de 11</span><span class="lvl" id="lvl">A1</span></div>
     <div class="bar"><i id="bar" style="width:0"></i></div>
     <div class="src" id="src"></div>
-    <div class="card">
+    <div class="card" id="qcard">
       <p class="ctx" id="ctx"></p>
       <p class="q" id="q"></p>
       <div class="opts" id="opts" role="radiogroup"></div>
@@ -177,7 +208,12 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
 
   <!-- ENTRE NÍVEIS -->
   <section class="screen" id="s-up">
-    <div class="stop"><h2 id="up-h"></h2><p id="up-p"></p><button class="btn btn-g" id="up-go">Seguir</button></div>
+    <div class="stop"><div class="ubadge"><b id="up-badge">A1</b><span>✓</span></div><h2 id="up-h"></h2><p id="up-p"></p><div class="path up" id="up-path"></div><button class="btn btn-g" id="up-go">Seguir al siguiente nivel</button></div>
+  </section>
+
+  <!-- CALCULANDO -->
+  <section class="screen" id="s-calc">
+    <div class="calc"><div class="spin"></div><h2>Calculando tu nivel…</h2><p>Revisando tus respuestas de lectura, audio y gramática.</p></div>
   </section>
 
   <!-- RESULT -->
@@ -203,6 +239,7 @@ footer{margin-top:36px;text-align:center;font-size:12.5px;color:var(--muted)}
   <footer>Portugués Sin Trampa · Portugués real, para la vida real</footer>
 </div>
 
+<canvas id="confete" aria-hidden="true"></canvas>
 <script src="questoes.js"></script>
 <script src="app.js"></script>
 </body>
